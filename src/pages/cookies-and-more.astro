@@ -1,0 +1,79 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Cookies & More" description="Learn about the Girl Scout Cookie Program and fall product sale — and how they empower girls.">
+
+  <h2 class="text-3xl font-bold text-gs-green mb-2">Cookies & More</h2>
+  <p class="text-gray-500 mb-8">The cookie program isn't just about selling — it's about building the next generation of business leaders.</p>
+
+  <!-- Hero message -->
+  <section class="bg-gs-gold rounded-xl px-8 py-10 mb-10">
+    <h3 class="text-2xl font-bold text-gs-dark-green mb-3">Girl Scout COOKIES!</h3>
+    <p class="text-gs-dark-green leading-relaxed max-w-2xl">
+      When you buy Girl Scout Cookies, you're not just getting a delicious treat — you're empowering a girl in your community to learn real-world skills that will serve her for life.
+    </p>
+  </section>
+
+  <!-- 5 Skills -->
+  <section class="mb-10">
+    <h3 class="text-xl font-bold text-gs-dark-green mb-4">5 Skills Girls Learn Through the Cookie Program</h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+      {[
+        { num: '1', skill: 'Decision-Making', desc: 'Girls set goals and make choices about how to run their business.' },
+        { num: '2', skill: 'Goal Setting', desc: 'Each girl sets her own sales goals and tracks progress.' },
+        { num: '3', skill: 'Money Management', desc: 'Girls handle transactions and learn to manage a budget.' },
+        { num: '4', skill: 'People Skills', desc: 'Talking to customers builds confidence and communication.' },
+        { num: '5', skill: 'Business Ethics', desc: 'Girls learn to operate with honesty and integrity.' },
+      ].map(({ num, skill, desc }) => (
+        <div class="bg-green-50 border border-green-200 rounded-lg p-5 text-center">
+          <div class="text-3xl font-black text-gs-gold mb-1">{num}</div>
+          <div class="font-bold text-gs-green text-sm mb-2">{skill}</div>
+          <p class="text-gray-600 text-xs">{desc}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Cookie Sale Details -->
+  <section class="mb-10">
+    <h3 class="text-xl font-bold text-gs-dark-green mb-4">Cookie Sale Details</h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+      <div>
+        <p class="text-gray-700 leading-relaxed mb-3">
+          The annual cookie sale typically runs from <strong>mid-December through March</strong>. Troops in our service unit participate each year.
+        </p>
+        <p class="text-gray-700 leading-relaxed mb-3">
+          To order cookies or connect with a local seller, use the Contact Us form and we'll put you in touch with a Girl Scout in your area.
+        </p>
+        <a href="/contact" class="inline-block bg-gs-green text-white font-semibold px-5 py-2.5 rounded-lg hover:bg-gs-dark-green transition-colors">Find Cookies Near You</a>
+      </div>
+      <div class="bg-gray-50 rounded-xl p-6">
+        <h4 class="font-bold text-gs-dark-green mb-3">Helpful Resources</h4>
+        <ul class="space-y-2 text-sm">
+          <li>
+            <a href="https://www.littlebrowniebakers.com" target="_blank" rel="noopener" class="text-gs-green hover:text-gs-dark-green underline">Little Brownie Bakers</a>
+            <span class="text-gray-500"> — Our council's cookie supplier</span>
+          </li>
+          <li>
+            <a href="https://www.gscnc.org/en/cookies.html" target="_blank" rel="noopener" class="text-gs-green hover:text-gs-dark-green underline">GSCNC Cookie Info</a>
+            <span class="text-gray-500"> — Council cookie program details</span>
+          </li>
+          <li>
+            <a href="https://www.girlscouts.org/en/cookies.html" target="_blank" rel="noopener" class="text-gs-green hover:text-gs-dark-green underline">Girl Scouts USA Cookies</a>
+            <span class="text-gray-500"> — National cookie program info</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fall Product Sale -->
+  <section class="border border-gs-green rounded-xl p-6 mb-8">
+    <h3 class="text-xl font-bold text-gs-dark-green mb-3">Fall Product Sale</h3>
+    <p class="text-gray-700 leading-relaxed">
+      In addition to cookies, Girl Scouts participate in a fall product sale each year. This program offers nuts, candies, and other items — and teaches the same essential business skills as the cookie program. Contact us for more information about the fall sale in our area.
+    </p>
+  </section>
+
+</Layout>

@@ -1,0 +1,98 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Who We Are" description="Learn about our service unit team, the Girl Scout Promise and Law, troop levels, and local news.">
+
+  <h2 class="text-3xl font-bold text-gs-green mb-2">Who We Are</h2>
+  <p class="text-gray-500 mb-8 italic">"Girl Scouting builds girls of courage, confidence, and character, who make the world a better place."</p>
+
+  <!-- Mission -->
+  <section class="bg-gs-green text-white rounded-xl px-8 py-10 mb-10">
+    <h3 class="text-xl font-bold mb-3">Our Mission</h3>
+    <p class="text-green-100 leading-relaxed mb-3">
+      We provide fun, friends, and fantastic opportunities for girls in grades K–12. Girl Scouts is a values-based organization — not a religious one — guided by the Girl Scout Promise and Law.
+    </p>
+    <p class="text-green-100 leading-relaxed">
+      We are <strong class="text-white">Service Unit 11 (SU 32-11)</strong> of the Girl Scout Council of the Nation's Capital, serving Monocacy, Poolesville, Dickerson, Beallsville, and Barnesville, Maryland.
+    </p>
+  </section>
+
+  <!-- Troop Levels -->
+  <section class="mb-10">
+    <h3 class="text-xl font-bold text-gs-dark-green mb-4">Girl Scout Levels</h3>
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+      {[
+        { level: 'Daisy', grades: 'K–1', color: 'bg-blue-100 border-blue-300' },
+        { level: 'Brownie', grades: '2–3', color: 'bg-yellow-100 border-yellow-300' },
+        { level: 'Junior', grades: '4–5', color: 'bg-green-100 border-green-300' },
+        { level: 'Cadette', grades: '6–8', color: 'bg-teal-100 border-teal-300' },
+        { level: 'Senior', grades: '9–10', color: 'bg-red-100 border-red-300' },
+        { level: 'Ambassador', grades: '11–12', color: 'bg-purple-100 border-purple-300' },
+      ].map(({ level, grades, color }) => (
+        <div class={`border rounded-lg p-4 text-center ${color}`}>
+          <div class="font-bold text-gray-800">{level}</div>
+          <div class="text-sm text-gray-600">Grades {grades}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Promise and Law -->
+  <section class="mb-10 grid grid-cols-1 sm:grid-cols-2 gap-6">
+    <div class="bg-yellow-50 border border-gs-gold rounded-xl p-6">
+      <h3 class="text-xl font-bold text-gs-dark-green mb-3">The Girl Scout Promise</h3>
+      <p class="text-gray-700 italic leading-relaxed">
+        "On my honor, I will try:<br />
+        To serve God and my country,<br />
+        To help people at all times,<br />
+        And to live by the Girl Scout Law."
+      </p>
+    </div>
+    <div class="bg-green-50 border border-green-300 rounded-xl p-6">
+      <h3 class="text-xl font-bold text-gs-dark-green mb-3">The Girl Scout Law</h3>
+      <p class="text-gray-700 italic leading-relaxed text-sm">
+        "I will do my best to be honest and fair, friendly and helpful, considerate and caring, courageous and strong, and responsible for what I say and do, and to respect myself and others, respect authority, use resources wisely, make the world a better place, and be a sister to every Girl Scout."
+      </p>
+    </div>
+  </section>
+
+  <!-- Awards & Recognition -->
+  <section class="mb-10">
+    <h3 class="text-xl font-bold text-gs-dark-green mb-4">Awards & Recognition</h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      {[
+        { title: 'Bronze Award', who: 'Juniors & Cadettes', desc: 'The highest honor for Junior Girl Scouts. Bronze Award recipients identify a community need and develop a project to address it.' },
+        { title: 'Silver Award', who: 'Cadettes', desc: 'Requires a sustained commitment to community service, demonstrating leadership and the ability to inspire others.' },
+        { title: 'Gold Award', who: 'Seniors & Ambassadors', desc: 'The highest honor in Girl Scouting. Gold Award projects create lasting, sustainable change in communities.' },
+        { title: 'Adult Recognitions', desc: 'Adult volunteers who go above and beyond can earn national recognition for their dedication and hours of service.' },
+        { title: "President's Volunteer Service Award", desc: 'A prestigious national award recognizing volunteers who contribute significant hours of community service.' },
+        { title: 'Local Patches', desc: 'Our service unit offers special patches including the Poolesville Day Patch and the Eco Evie Patch for local activities.' },
+      ].map(({ title, who, desc }: { title: string; who?: string; desc: string }) => (
+        <div class="border border-gray-200 rounded-lg p-5">
+          <h4 class="font-bold text-gs-green mb-0.5">{title}</h4>
+          {who && <p class="text-xs text-gray-500 mb-2">{who}</p>}
+          <p class="text-gray-600 text-sm">{desc}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Scholarships & Memorials -->
+  <section class="mb-8">
+    <h3 class="text-xl font-bold text-gs-dark-green mb-4">Scholarships & Memorials</h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="bg-gray-50 rounded-lg p-5 border border-gray-200">
+        <h4 class="font-bold text-gs-dark-green mb-2">Roy L. Selby Jr. Memorial Scholarship</h4>
+        <p class="text-gray-600 text-sm">A scholarship available to Girl Scouts in our service unit. Contact us for eligibility details and application information.</p>
+      </div>
+      <div class="bg-gray-50 rounded-lg p-5 border border-gray-200">
+        <h4 class="font-bold text-gs-dark-green mb-2">Emily Grubb Memorial</h4>
+        <p class="text-gray-600 text-sm">Our service unit honors the memory of Emily Grubb through special recognitions and programs.</p>
+      </div>
+    </div>
+  </section>
+
+  <a href="/contact" class="bg-gs-green text-white font-semibold px-6 py-3 rounded-lg hover:bg-gs-dark-green transition-colors inline-block">Contact Us</a>
+
+</Layout>

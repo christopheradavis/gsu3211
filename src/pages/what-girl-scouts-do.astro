@@ -1,0 +1,70 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="What Girl Scouts Do" description="Learn about what Girl Scouts do — troops, camps, events, badges, awards, and more.">
+
+  <h2 class="text-3xl font-bold text-gs-green mb-2">What Girl Scouts Do</h2>
+  <p class="text-gray-500 mb-8">For every girl, everywhere — where today's girls become tomorrow's leaders.</p>
+
+  <!-- What Is Girl Scouting -->
+  <section class="mb-10">
+    <h3 class="text-xl font-bold text-gs-dark-green mb-3">What Is Girl Scouting?</h3>
+    <p class="text-gray-700 leading-relaxed mb-3">
+      Girl Scouts spans grades K–12 plus adult members (18+). Members join for friendship while developing character, self-esteem, and a commitment to community service.
+    </p>
+    <p class="text-gray-700 leading-relaxed">
+      <strong>64%</strong> of today's women leaders in the United States — civic, corporate, and political — were once Girl Scouts.
+    </p>
+  </section>
+
+  <!-- Participation Pathways -->
+  <section class="mb-10">
+    <h3 class="text-xl font-bold text-gs-dark-green mb-4">Girl Scouts is Flexible!</h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      {[
+        { title: 'Join a Troop', desc: 'Meet regularly with a local troop led by a dedicated volunteer. Build friendships and earn badges together.' },
+        { title: 'Be a Juliette', desc: 'Prefer independence? Register as an individual member and participate in activities at your own pace.' },
+        { title: 'Go to Camp', desc: 'Overnight and day camps across the region offer adventure, nature, and new skills every summer.' },
+        { title: 'Attend an Event', desc: 'Service Unit events, council programs, and special activities are open to all registered members.' },
+        { title: 'Travel', desc: 'Girl Scouts opens doors to travel opportunities at the regional, national, and international level.' },
+        { title: 'Service Unit Events', desc: 'Our local service unit organizes events throughout the year for all Girl Scouts in our area.' },
+      ].map(({ title, desc }) => (
+        <div class="bg-green-50 border border-green-200 rounded-lg p-5">
+          <h4 class="font-bold text-gs-green mb-1">{title}</h4>
+          <p class="text-gray-600 text-sm">{desc}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Discover More -->
+  <section class="mb-10">
+    <h3 class="text-xl font-bold text-gs-dark-green mb-4">Discover More</h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      {[
+        { title: 'Journeys, Badges & Patches', desc: 'Earn badges by exploring new topics and developing skills. Journeys tackle real-world issues. Special patches recognize unique local achievements.' },
+        { title: 'Leadership Awards', desc: 'Bronze, Silver, and Gold Awards are the highest honors in Girl Scouting, representing significant community impact projects.' },
+      ].map(({ title, desc }) => (
+        <div class="border-l-4 border-gs-gold pl-5 py-2">
+          <h4 class="font-bold text-gs-dark-green mb-1">{title}</h4>
+          <p class="text-gray-600 text-sm">{desc}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Leadership Development -->
+  <section class="bg-gs-green text-white rounded-xl p-8 mb-8">
+    <h3 class="text-xl font-bold mb-3">Girl Scouts Develop Successful Leaders!</h3>
+    <p class="text-green-100 leading-relaxed">
+      The Girl Scout experience builds leadership skills that last a lifetime. Through hands-on activities, community service, and mentorship, Girl Scouts develop the confidence and capabilities to lead in every aspect of their lives. The organization emphasizes creating leaders who value diversity and collaboration.
+    </p>
+  </section>
+
+  <div class="flex flex-wrap gap-3">
+    <a href="/get-involved" class="bg-gs-green text-white font-semibold px-5 py-2.5 rounded-lg hover:bg-gs-dark-green transition-colors">Get Involved</a>
+    <a href="/who-we-are" class="bg-white border border-gs-green text-gs-green font-semibold px-5 py-2.5 rounded-lg hover:bg-green-50 transition-colors">Who We Are</a>
+  </div>
+
+</Layout>

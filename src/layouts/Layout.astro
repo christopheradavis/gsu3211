@@ -1,0 +1,99 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'Service Unit 11 (SU 32-11) serving Monocacy, Poolesville, Dickerson, Beallsville, and Barnesville, Maryland.' } = Astro.props;
+
+const navLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/what-girl-scouts-do', label: 'What Girl Scouts Do' },
+  { href: '/get-involved', label: 'Get Involved' },
+  { href: '/cookies-and-more', label: 'Cookies & More' },
+  { href: '/who-we-are', label: 'Who We Are' },
+  { href: '/links', label: 'Links' },
+  { href: '/contact', label: 'Contact Us' },
+];
+
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title} | Poolesville Area Girl Scouts</title>
+  </head>
+  <body class="min-h-screen flex flex-col bg-white text-gray-800">
+
+    <!-- Header -->
+    <header class="bg-gs-green shadow-md">
+      <div class="max-w-6xl mx-auto px-4 py-4">
+        <a href="/" class="block">
+          <p class="text-xs text-gs-gold uppercase tracking-widest font-semibold">Girl Scouts Service Unit 11 &bull; SU 32-11</p>
+          <h1 class="text-white text-2xl sm:text-3xl font-bold leading-tight">Poolesville Area Girl Scouts</h1>
+          <p class="text-green-200 text-sm mt-0.5">Monocacy · Poolesville · Dickerson · Beallsville · Barnesville, MD</p>
+        </a>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-gs-dark-green sticky top-0 z-10 shadow">
+      <div class="max-w-6xl mx-auto px-4">
+        <ul class="flex flex-wrap gap-0">
+          {navLinks.map(({ href, label }) => {
+            const isActive = href === '/'
+              ? currentPath === '/'
+              : currentPath.startsWith(href);
+            return (
+              <li>
+                <a
+                  href={href}
+                  class:list={[
+                    'block px-3 py-3 text-sm font-medium transition-colors',
+                    isActive
+                      ? 'bg-gs-gold text-gs-dark-green'
+                      : 'text-white hover:bg-green-800 hover:text-gs-gold'
+                  ]}
+                >
+                  {label}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Main content -->
+    <main class="flex-1 max-w-6xl mx-auto w-full px-4 py-8">
+      <slot />
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gs-dark-green text-green-200 mt-auto">
+      <div class="max-w-6xl mx-auto px-4 py-6 text-sm">
+        <div class="flex flex-col sm:flex-row justify-between gap-4">
+          <div>
+            <p class="font-semibold text-white">Poolesville Area Girl Scouts</p>
+            <p>Service Unit 11 (SU 32-11) &bull; Girl Scout Council of the Nation's Capital</p>
+            <p>Serving Monocacy, Poolesville, Dickerson, Beallsville, and Barnesville, Maryland</p>
+          </div>
+          <div class="flex flex-col gap-1">
+            <a href="https://www.gscnc.org" target="_blank" rel="noopener" class="hover:text-gs-gold transition-colors">Girl Scout Council of the Nation's Capital</a>
+            <a href="https://www.girlscouts.org" target="_blank" rel="noopener" class="hover:text-gs-gold transition-colors">Girl Scouts of the USA</a>
+            <a href="/contact" class="hover:text-gs-gold transition-colors">Contact Us</a>
+          </div>
+        </div>
+        <p class="mt-4 text-xs text-green-400">&copy; {new Date().getFullYear()} Poolesville Area Girl Scouts. All rights reserved.</p>
+      </div>
+    </footer>
+
+  </body>
+</html>

@@ -1,0 +1,97 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Get Involved" description="Join Girl Scouts, volunteer as a troop leader, or donate to support girls in our community.">
+
+  <h2 class="text-3xl font-bold text-gs-green mb-2">Get Involved</h2>
+  <p class="text-gray-500 mb-8">Whether you're a girl ready to join or an adult ready to give back — there's a place for you.</p>
+
+  <!-- Why Choose Girl Scouts -->
+  <section class="mb-10">
+    <h3 class="text-xl font-bold text-gs-dark-green mb-4">Why Choose Girl Scouts?</h3>
+    <p class="text-gray-700 leading-relaxed mb-4">
+      Girl Scouting provides girls with opportunities to develop important life skills. According to national research, Girl Scout participants report developing these nine key characteristics:
+    </p>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+      {[
+        'Self Reliance',
+        'Self-Competence',
+        'Social Skills (ability to make friends)',
+        'Respect for Others',
+        'Feelings of Belonging',
+        'Values-Clarification and Decision-Making',
+        'Helpfulness and Concern for Community',
+        'Teamwork',
+        'Leadership',
+      ].map((skill) => (
+        <div class="flex items-start gap-2 bg-green-50 rounded-lg p-3">
+          <span class="text-gs-gold font-bold mt-0.5">✓</span>
+          <span class="text-gray-700 text-sm">{skill}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Ways to Get Involved -->
+  <section class="mb-10">
+    <h3 class="text-xl font-bold text-gs-dark-green mb-4">Ways to Get Involved</h3>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+
+      <div class="border border-gs-green rounded-xl overflow-hidden">
+        <div class="bg-gs-green text-white px-5 py-3 font-bold text-lg">Join</div>
+        <div class="p-5">
+          <p class="text-gray-700 text-sm mb-3">Girl Scouts is open to girls in grades K–12. Adults 18+ can also join as adult members. Enrollment is flexible — it's never too late to start!</p>
+          <a href="/contact" class="inline-block bg-gs-gold text-gs-dark-green text-sm font-semibold px-4 py-2 rounded-lg hover:bg-yellow-300 transition-colors">Inquire About Joining</a>
+        </div>
+      </div>
+
+      <div class="border border-gs-green rounded-xl overflow-hidden">
+        <div class="bg-gs-green text-white px-5 py-3 font-bold text-lg">Volunteer</div>
+        <div class="p-5">
+          <p class="text-gray-700 text-sm mb-3">Adult volunteers are the backbone of Girl Scouting. You can serve as a troop leader or in a non-leadership volunteer role that fits your schedule and skills.</p>
+          <ul class="text-sm text-gray-600 space-y-1 mb-3">
+            <li>&bull; Be a Troop Leader</li>
+            <li>&bull; Non-leadership support roles</li>
+            <li>&bull; Share a special skill or hobby</li>
+            <li>&bull; Earn the President's Volunteer Service Award</li>
+          </ul>
+          <a href="/contact" class="inline-block bg-gs-gold text-gs-dark-green text-sm font-semibold px-4 py-2 rounded-lg hover:bg-yellow-300 transition-colors">Volunteer with Us</a>
+        </div>
+      </div>
+
+      <div class="border border-gs-green rounded-xl overflow-hidden">
+        <div class="bg-gs-green text-white px-5 py-3 font-bold text-lg">Give</div>
+        <div class="p-5">
+          <p class="text-gray-700 text-sm mb-3">Your donation helps fund programs, activities, and opportunities for girls in our community. Every contribution makes a difference.</p>
+          <a href="/contact" class="inline-block bg-gs-gold text-gs-dark-green text-sm font-semibold px-4 py-2 rounded-lg hover:bg-yellow-300 transition-colors">Contact Us to Donate</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Volunteer Highlights -->
+  <section class="bg-gray-50 rounded-xl p-8 mb-8">
+    <h3 class="text-xl font-bold text-gs-dark-green mb-4">Volunteer Opportunities</h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      {[
+        { title: 'Troop Leader', desc: 'Guide a group of girls through the Girl Scout program. Training and support provided.' },
+        { title: 'Non-Leadership Support', desc: 'Help with events, paperwork, and logistics without leading a troop.' },
+        { title: 'Share Your Skills', desc: 'Have a special hobby or expertise? Share it with Girl Scouts through a workshop or demonstration.' },
+        { title: "President's Volunteer Service Award", desc: 'Track your volunteer hours and earn this prestigious national recognition.' },
+      ].map(({ title, desc }) => (
+        <div class="flex gap-3">
+          <div class="w-2 bg-gs-gold rounded-full flex-shrink-0"></div>
+          <div>
+            <h4 class="font-bold text-gs-dark-green">{title}</h4>
+            <p class="text-gray-600 text-sm">{desc}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <a href="/contact" class="bg-gs-green text-white font-semibold px-6 py-3 rounded-lg hover:bg-gs-dark-green transition-colors inline-block">Contact Us to Get Started</a>
+
+</Layout>

@@ -1,0 +1,71 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Home">
+
+  <!-- Hero -->
+  <section class="bg-gs-green text-white rounded-xl px-8 py-12 mb-10 -mx-4 sm:mx-0">
+    <h2 class="text-3xl sm:text-4xl font-bold mb-3">Take the Lead Like a Girl Scout</h2>
+    <p class="text-green-100 text-lg max-w-2xl">
+      We're not just about cookies and campfires. Girl Scouts are big thinkers, groundbreakers, and role models — designing robots, starting bands, and improving their communities.
+    </p>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a href="/get-involved" class="bg-gs-gold text-gs-dark-green font-semibold px-5 py-2.5 rounded-lg hover:bg-yellow-300 transition-colors">Join Now</a>
+      <a href="/what-girl-scouts-do" class="border border-white text-white px-5 py-2.5 rounded-lg hover:bg-green-700 transition-colors">Learn More</a>
+    </div>
+  </section>
+
+  <!-- G.I.R.L. Framework -->
+  <section class="mb-12">
+    <h2 class="text-2xl font-bold text-gs-green mb-6">Every Girl is a G.I.R.L.</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {[
+        { letter: 'G', word: 'Go-getter', desc: 'Bold, honest, and determined to succeed.' },
+        { letter: 'I', word: 'Innovator', desc: 'Thinking creatively and taking action to make things better.' },
+        { letter: 'R', word: 'Risk-taker', desc: 'Courageous, embracing new challenges and experiences.' },
+        { letter: 'L', word: 'Leader', desc: 'Confident and committed to making positive change.' },
+      ].map(({ letter, word, desc }) => (
+        <div class="border-l-4 border-gs-gold bg-yellow-50 rounded-r-lg p-5">
+          <div class="text-4xl font-black text-gs-green leading-none mb-1">{letter}</div>
+          <div class="font-bold text-gs-dark-green text-lg">{word}</div>
+          <p class="text-gray-600 text-sm mt-1">{desc}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="bg-gray-50 rounded-xl p-8 mb-12">
+    <h2 class="text-2xl font-bold text-gs-green mb-6">Girl Scouts Lead the Way</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+      {[
+        { stat: '50%', label: 'of U.S. businesswomen were Girl Scouts' },
+        { stat: '75%', label: 'of female U.S. senators were Girl Scouts' },
+        { stat: '~100%', label: 'of female astronauts were Girl Scouts' },
+        { stat: '75M+', label: 'community service hours contributed annually' },
+      ].map(({ stat, label }) => (
+        <div>
+          <div class="text-4xl font-black text-gs-gold">{stat}</div>
+          <p class="text-gray-600 text-sm mt-1">{label}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- About SU11 -->
+  <section class="mb-12">
+    <h2 class="text-2xl font-bold text-gs-green mb-4">About Our Service Unit</h2>
+    <p class="text-gray-700 leading-relaxed mb-4">
+      We are <strong>Service Unit 11 (SU 32-11)</strong> of the Girl Scout Council of the Nation's Capital, serving girls and families in <strong>Monocacy, Poolesville, Dickerson, Beallsville, and Barnesville, Maryland</strong>.
+    </p>
+    <p class="text-gray-700 leading-relaxed mb-4">
+      Girl Scouts is open to girls in grades K–12. Adults 18 and older are also welcome to join as adult members. It's never too late to get started — enrollment is flexible and available year-round.
+    </p>
+    <div class="flex flex-wrap gap-3 mt-4">
+      <a href="/get-involved" class="bg-gs-green text-white font-semibold px-5 py-2.5 rounded-lg hover:bg-gs-dark-green transition-colors">Get Involved</a>
+      <a href="/who-we-are" class="bg-white border border-gs-green text-gs-green font-semibold px-5 py-2.5 rounded-lg hover:bg-green-50 transition-colors">Who We Are</a>
+    </div>
+  </section>
+
+</Layout>
